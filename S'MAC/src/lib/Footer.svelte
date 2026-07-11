@@ -9,5 +9,9 @@
     <a href={links.catering}>Catering</a>
     <a href={links.giftcards}>Gift Cards</a>
   </div>
-  <p class="credit">{footerCredit.before}<b>{studio}</b>{footerCredit.after}</p>
+  <p class="credit">
+    <span>{footerCredit.before}<b>{studio}</b></span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span>{footerCredit.after}</span>
+  </p>
 </footer>

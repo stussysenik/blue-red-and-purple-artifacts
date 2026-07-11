@@ -19,6 +19,21 @@ body {
      metric-near fallbacks so there's no layout shift before the webfont loads. */
   --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  /* NYC signage stack — MTA wayfinding is set in Helvetica; used for subway
+     bullets so the marks read as the real thing. */
+  --signage: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+  /* 8px baseline spacing scale. Every gap, pad and rhythm value below snaps to
+     a rung on this grid so the layout is constraint-driven, not eyeballed. */
+  --sp-1: 0.25rem; /*  4px */
+  --sp-2: 0.5rem; /*   8px */
+  --sp-3: 0.75rem; /* 12px */
+  --sp-4: 1rem; /*    16px */
+  --sp-5: 1.5rem; /*  24px */
+  --sp-6: 2rem; /*    32px */
+  --sp-7: 3rem; /*    48px */
+  --sp-8: 4rem; /*    64px */
+  --sp-9: 5rem; /*    80px */
+  --sp-10: 6rem; /*   96px */
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -48,6 +63,14 @@ body {
 }
 .smac a {
   color: inherit;
+}
+/* The generic link rule above is (0,1,1) and was silently beating the button
+   colour rules (0,1,0) — the nav CTA inherited --ink and rendered as a black
+   bar with invisible text. These (0,2,1) rules make the fills own their white
+   text everywhere the buttons appear. */
+.smac a.btn,
+.smac a.nav-cta {
+  color: #fff;
 }
 .smac a:focus-visible,
 .smac button:focus-visible {
@@ -92,21 +115,33 @@ body {
   justify-content: space-between;
   background: var(--paper);
   border-bottom: 2px solid var(--ink);
-  padding: 0.9rem 1.25rem;
+  padding: var(--sp-3) var(--sp-4);
 }
 @media (min-width: 768px) {
   .nav {
-    padding: 0.9rem 2rem;
+    padding: var(--sp-3) var(--sp-6);
   }
 }
 .wordmark {
-  font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
   text-decoration: none;
+  /* generous hit area without inflating the visual mark */
+  min-height: 44px;
 }
-.wordmark span {
-  color: var(--orange);
+/* The skillet mark. Fixed height + intrinsic aspect ratio keeps it crisp and
+   uncropped (the <img> fills this box exactly, no cover-crop). */
+.wordmark-pan {
+  display: block;
+  /* Standardized mark height — one fixed size at every breakpoint so the logo
+     reads consistently everywhere. */
+  height: 56px;
+  aspect-ratio: 350 / 212;
+}
+@media (min-width: 768px) {
+  .wordmark-pan {
+    height: 60px;
+  }
 }
 .nav-cta {
   display: inline-flex;
@@ -193,8 +228,8 @@ body {
    fixed content order in src/content.ts. */
 .mosaic {
   display: grid;
-  gap: 10px;
-  padding: 10px;
+  gap: var(--sp-2); /* 8px — snapped to the baseline grid */
+  padding: var(--sp-2);
   grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: clamp(150px, 42vw, 320px);
 }
@@ -228,22 +263,63 @@ body {
     grid-row: 3 / 4;
   }
 }
+/* Each tile is a real <button> — the whole photo is the click target that opens
+   the lightbox. Reset the UA button chrome back to a bare framed image. */
 .tile {
   position: relative;
   overflow: hidden;
   background: var(--ink);
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
 }
-.tile figcaption {
+.tile-cap {
   position: absolute;
   left: 0;
   bottom: 0;
   z-index: 2;
   background: var(--paper);
-  padding: 0.4rem 0.7rem;
+  color: var(--ink);
+  padding: var(--sp-1) var(--sp-3);
   font-family: var(--sans);
   font-size: 0.8125rem; /* 13px */
   font-weight: 600;
   letter-spacing: 0.01em;
+}
+/* Expand affordance — signals the photo is interactive. Rests quietly top-right,
+   brightens on hover/focus. */
+.tile-zoom {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+  background: rgba(20, 12, 6, 0.55);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    background 0.15s ease;
+}
+.tile:hover .tile-zoom,
+.tile:focus-visible .tile-zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tile:hover .tile-zoom {
+  background: var(--orange-cta);
 }
 .tile img {
   transition: transform 0.5s ease;
@@ -257,7 +333,7 @@ body {
   background: var(--orange);
   color: #fff;
   text-align: center;
-  padding: 5rem 1.5rem;
+  padding: var(--sp-9) var(--sp-5);
 }
 .statement p {
   font-family: var(--serif);
@@ -280,13 +356,13 @@ body {
 
 /* menu */
 .menu {
-  padding: 4.5rem 1.25rem;
+  padding: var(--sp-8) var(--sp-5);
   max-width: 1100px;
   margin: 0 auto;
 }
 .menu-head {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: var(--sp-7);
 }
 .menu-head h2 {
   font-family: var(--serif);
@@ -384,13 +460,40 @@ body {
   line-height: 1.12;
   letter-spacing: -0.005em;
 }
-.visit-card .hours {
+/* Subway wayfinding line — real MTA bullets + stop names, centered. */
+.visit-card .subway {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3) var(--sp-6);
+  margin: var(--sp-4) 0 var(--sp-6);
+}
+.subway-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.subway-stop {
   font-family: var(--sans);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: #ffe2d1; /* ≥4.5:1 over the scrim */
-  margin: 1rem 0 1.75rem;
+}
+/* The MTA route disc. border-radius override beats the .smac * reset. */
+.smac .bullet {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--signage);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1;
+  text-indent: 0.02em; /* optical centering of the glyph */
 }
 .visit-card address {
   font-style: normal;
@@ -410,14 +513,14 @@ body {
 
 /* footer */
 .footer {
-  padding: 2.5rem 1.25rem 3rem;
+  padding: var(--sp-7) var(--sp-5) var(--sp-8);
   text-align: center;
 }
 .footer-social {
   display: flex;
   justify-content: center;
-  gap: 0.75rem 1.25rem;
-  margin-bottom: 1.5rem;
+  gap: var(--sp-3) var(--sp-5);
+  margin-bottom: var(--sp-5);
   flex-wrap: wrap;
 }
 .footer-social a {
@@ -441,11 +544,148 @@ body {
   line-height: 1.6;
   color: var(--haze);
 }
+.footer .credit .sep {
+  margin: 0 var(--sp-2);
+  opacity: 0.6;
+}
 .footer .credit b {
   /* Darker orange: --orange on paper is only 3.34:1; this hits ≥4.5:1.
      (The ribbon's studio name keeps --orange — it sits on dark ink.) */
   color: #be4a12;
   font-weight: 600;
+}
+
+/* ---- Lightbox (native <dialog> gallery) ----------------------------------
+   Browser owns the focus trap, Esc, inert background and top-layer stacking;
+   this is only the paint. Controls borrow the subway-signage language: black
+   discs, white Helvetica glyphs. */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+.lightbox::backdrop {
+  background: rgba(12, 8, 4, 0.93);
+}
+/* lock the page behind the open modal */
+html:has(.lightbox:modal) {
+  overflow: hidden;
+}
+.lb-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(var(--sp-4), 4vw, var(--sp-8));
+}
+.lb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  max-width: min(1080px, 92vw);
+  max-height: 100%;
+}
+.lb-img {
+  display: flex;
+  max-height: 76vh;
+}
+/* Override the global cover-fit img rules so the full photo fits, uncropped. */
+.lb-img picture {
+  width: auto;
+  height: auto;
+  display: flex;
+}
+.lb-img img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  background: #0c0804;
+}
+.lb-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+.lb-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.2;
+}
+.lb-count {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #c9bfb4;
+  font-variant-numeric: tabular-nums;
+}
+.lb-close,
+.lb-nav {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border: 0;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: var(--signage);
+  line-height: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background 0.15s ease;
+}
+.lb-close:hover,
+.lb-nav:hover {
+  background: var(--orange-cta);
+}
+.lb-close {
+  top: var(--sp-4);
+  right: var(--sp-4);
+  width: 48px;
+  height: 48px;
+  font-size: 1.15rem;
+}
+.lb-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  font-size: 2rem;
+  padding-bottom: 0.2rem; /* optical centering of the chevron */
+}
+.lb-prev {
+  left: var(--sp-3);
+}
+.lb-next {
+  right: var(--sp-3);
+}
+@media (min-width: 768px) {
+  .lb-close {
+    top: var(--sp-5);
+    right: var(--sp-5);
+  }
+  .lb-prev {
+    left: var(--sp-5);
+  }
+  .lb-next {
+    right: var(--sp-5);
+  }
 }
 
 /* ---- Motion reveal states (transform/opacity only — no layout shift) ----

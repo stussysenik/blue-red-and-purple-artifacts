@@ -1,0 +1,8 @@
+# Secrets — never commit (Spaceship DNS API keys, etc.)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.log
