@@ -1,0 +1,471 @@
+/* S'MAC concept site — bespoke rules ported verbatim from the approved mockup
+   (openspec/changes/smac-concept-site/reference/smac-concept.html). UnoCSS
+   (presetWind4) supplies the utility/reset layer; this file is the design. */
+
+html,
+body {
+  margin: 0;
+  background: #fffdf9;
+}
+
+.smac {
+  --paper: #fffdf9;
+  --ink: #211a14;
+  --orange: #f05a19; /* brand orange — large text / non-text accents only */
+  --orange-cta: #c9450b; /* deeper orange for text-bearing fills & links: white ≥4.5:1, on paper ≥4.5:1 */
+  --haze: #6e6256; /* secondary text — ≥4.5:1 on paper (WCAG AA) */
+  /* Standards-endorsed pairing (NASA Web Design System): a humanist sans for
+     body/UI and a screen-legible serif for display. System stacks are
+     metric-near fallbacks so there's no layout shift before the webfont loads. */
+  --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --serif: 'Merriweather', Georgia, 'Times New Roman', serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem; /* 17px base — NASA WDS body size, easier for older eyes */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.smac * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+.smac img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* <picture> is a transparent full-size wrapper so the responsive <img> fills
+   its container exactly as the mockup's bare <img> did. */
+.smac picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.smac a {
+  color: inherit;
+}
+.smac a:focus-visible,
+.smac button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Tertiary tier — quiet labels/eyebrows. Sentence case (its natural casing),
+   modest tracking, ≥14px. Replaces the old all-caps monospace so it reads
+   calmly rather than shouting — kinder to older eyes. */
+.label {
+  font-family: var(--sans);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.ribbon {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.8125rem; /* 13px disclaimer */
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  padding: 0.55rem 1rem;
+}
+.ribbon b {
+  color: #ff8a5c; /* lighter orange — ≥4.5:1 on ink */
+  font-weight: 600;
+}
+
+/* nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  padding: 0.9rem 1.25rem;
+}
+@media (min-width: 768px) {
+  .nav {
+    padding: 0.9rem 2rem;
+  }
+}
+.wordmark {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.wordmark span {
+  color: var(--orange);
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* a11y tap target — mockup padding alone renders ~37px */
+  background: var(--orange-cta);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  padding: 0.6rem 1.1rem;
+  transition: background 0.15s ease;
+}
+.nav-cta:hover {
+  background: var(--ink);
+}
+
+/* hero */
+.hero {
+  position: relative;
+  height: 88vh;
+  min-height: 480px;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Darker scrim so white text over the photo clears WCAG AA (Czech DS asks
+     for a heavy layer over photography); densest behind the centred copy. */
+  background: linear-gradient(rgba(20, 12, 6, 0.4), rgba(20, 12, 6, 0.78));
+}
+.hero-inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 1.5rem;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  font-size: clamp(2.1rem, 6vw, 4.25rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  max-width: 18ch;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+.hero .label {
+  color: #ffe2d1; /* ≥4.5:1 over the darkened scrim */
+  margin-bottom: 1.25rem;
+}
+.hero .btn {
+  margin-top: 2rem;
+}
+.btn {
+  display: inline-block;
+  background: var(--orange-cta);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  padding: 0.95rem 1.6rem;
+  transition: background 0.15s ease;
+}
+.btn:hover {
+  background: var(--ink);
+}
+
+/* mosaic — the grid is the design.
+   Mobile: uniform 2-col (6 tiles → 3 rows, gapless by construction).
+   ≥768px: an explicit 4×3 composition placed tile-by-tile so it tessellates
+   with zero holes (auto-flow + tall/wide spans left a large void because 6
+   tiles = 10 span-cells, which can't fill 4 columns). Placement follows the
+   fixed content order in src/content.ts. */
+.mosaic {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: clamp(150px, 42vw, 320px);
+}
+@media (min-width: 768px) {
+  .mosaic {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: clamp(160px, 20vw, 300px);
+  }
+  .tile:nth-child(1) { /* 4 Cheese — feature */
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+  }
+  .tile:nth-child(2) { /* The Sampler — wide */
+    grid-column: 3 / 5;
+    grid-row: 1 / 2;
+  }
+  .tile:nth-child(3) { /* Build your own */
+    grid-column: 4 / 5;
+    grid-row: 2 / 3;
+  }
+  .tile:nth-child(4) { /* Scratch, daily */
+    grid-column: 4 / 5;
+    grid-row: 3 / 4;
+  }
+  .tile:nth-child(5) { /* Alpine — tall */
+    grid-column: 3 / 4;
+    grid-row: 2 / 4;
+  }
+  .tile:nth-child(6) { /* 197 1st Avenue — wide */
+    grid-column: 1 / 3;
+    grid-row: 3 / 4;
+  }
+}
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+.tile figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  background: var(--paper);
+  padding: 0.4rem 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.tile img {
+  transition: transform 0.5s ease;
+}
+.tile:hover img {
+  transform: scale(1.03);
+}
+
+/* statement */
+.statement {
+  background: var(--orange);
+  color: #fff;
+  text-align: center;
+  padding: 5rem 1.5rem;
+}
+.statement p {
+  font-family: var(--serif);
+  font-weight: 900;
+  letter-spacing: -0.005em;
+  font-size: clamp(1.6rem, 4.2vw, 2.9rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  max-width: 20ch;
+  margin: 0 auto;
+}
+.statement .label {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: 1.25rem; /* 20px bold = "large text" → 3:1 suffices (white/orange = 3.4:1) */
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+/* menu */
+.menu {
+  padding: 4.5rem 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.menu-head {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.menu-head h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  letter-spacing: -0.005em;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+}
+.menu-head .label {
+  color: var(--haze);
+  display: block;
+  margin-top: 0.6rem;
+}
+.menu-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+@media (min-width: 560px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.menu-item {
+  background: var(--paper);
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  transition: background 0.15s ease;
+}
+.menu-item:hover {
+  background: #fff1e8;
+}
+.menu-item b {
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 700;
+  letter-spacing: -0.003em;
+}
+.menu-item i {
+  display: block;
+  font-style: normal;
+  font-size: 0.9375rem; /* 15px — ingredients stay readable */
+  color: var(--haze);
+  font-weight: 400;
+  margin-top: 0.15rem;
+}
+.menu-item .price {
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums; /* figures still align — without the mono look */
+}
+.menu-note {
+  text-align: center;
+  color: var(--haze);
+  margin-top: 1.5rem;
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+/* hours over photo */
+.visit {
+  position: relative;
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.visit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 10, 24, 0.72); /* heavy scrim so white copy clears AA */
+}
+.visit-card {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 3rem 1.5rem;
+}
+.visit-card h2 {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+}
+.visit-card .hours {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffe2d1; /* ≥4.5:1 over the scrim */
+  margin: 1rem 0 1.75rem;
+}
+.visit-card address {
+  font-style: normal;
+  font-size: 1.0625rem;
+  line-height: 1.9;
+}
+.visit-card address a {
+  text-underline-offset: 3px;
+}
+.visit-card .btn {
+  margin-top: 2rem;
+}
+.visit > picture {
+  position: absolute;
+  inset: 0;
+}
+
+/* footer */
+.footer {
+  padding: 2.5rem 1.25rem 3rem;
+  text-align: center;
+}
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* a11y tap target */
+  padding: 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+}
+.footer-social a:hover {
+  color: var(--orange-cta);
+}
+.footer .credit {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.005em;
+  line-height: 1.6;
+  color: var(--haze);
+}
+.footer .credit b {
+  /* Darker orange: --orange on paper is only 3.34:1; this hits ≥4.5:1.
+     (The ribbon's studio name keeps --orange — it sits on dark ink.) */
+  color: #be4a12;
+  font-weight: 600;
+}
+
+/* ---- Motion reveal states (transform/opacity only — no layout shift) ----
+   The <html> element only carries `.motion` when JS ran AND the user has no
+   reduced-motion preference (set synchronously in index.html before paint), so
+   reduced-motion and no-JS visitors never see hidden content. */
+html.motion .smac [data-reveal] {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .smac [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .tile img {
+    transition: none;
+  }
+  .tile:hover img {
+    transform: none;
+  }
+}

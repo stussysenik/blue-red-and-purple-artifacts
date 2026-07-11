@@ -1,0 +1,13 @@
+<script lang="ts">
+  import { links, footerCredit, studio } from '../content'
+</script>
+
+<footer class="footer">
+  <div class="footer-social">
+    <a href={links.instagram}>Instagram</a>
+    <a href={links.facebook}>Facebook</a>
+    <a href={links.catering}>Catering</a>
+    <a href={links.giftcards}>Gift Cards</a>
+  </div>
+  <p class="credit">{footerCredit.before}<b>{studio}</b>{footerCredit.after}</p>
+</footer>
